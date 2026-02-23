@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlobalWeather | Clima em Tempo Real no Mundo Todo</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body class="page">
+
+    <div id="bgImageContainer" class="bg-image-container"></div>
+
+    <div class="bg-overlay"></div>
+
+    <header class="header">
+        <div class="header__container">
+            <h1 class="header__title">GlobalWeather</h1>
+            <p class="header__subtitle">O clima do mundo em suas mãos</p>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="search-section" aria-labelledby="search-heading">
+            <h2 id="search-heading" class="visually-hidden">Buscar clima por país</h2>
+            <form class="search-form" id="weatherForm">
+                <div class="search-form__group">
+                    <label for="countryInput" class="visually-hidden">Digite o nome do país ou cidade</label>
+                    <input type="text" id="countryInput" class="search-form__input" placeholder="Ex: Brasil, Japão, Canadá..." required>
+                    <button type="submit" class="search-form__button">Buscar</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="result-section" aria-live="polite">
+            <div id="loading" class="loading" hidden><p>Buscando informações climáticas...</p></div>
+            
+            <article id="weatherCard" class="weather-card" hidden>
+                <h2 class="weather-card__location" id="locationName">--</h2>
+                <div class="weather-card__temp-container">
+                    <span class="weather-card__temp" id="temperature">--</span>
+                    <span class="weather-card__unit">°C</span>
+                </div>
+                <p class="weather-card__condition" id="weatherCondition">--</p>
+                <div class="weather-card__details">
+                    <div class="weather-card__detail-item">
+                        <span class="weather-card__detail-label">Umidade:</span>
+                        <span class="weather-card__detail-value" id="humidity">--</span>
+                    </div>
+                    <div class="weather-card__detail-item">
+                        <span class="weather-card__detail-label">Vento:</span>
+                        <span class="weather-card__detail-value" id="windSpeed">--</span>
+                    </div>
+                </div>
+            </article>
+
+            <div id="errorMessage" class="error-message" hidden>
+                <p>Não foi possível encontrar o local especificado.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p class="footer__text">&copy; 2026 GlobalWeather. Desenvolvido com foco em acessibilidade.</p>
+    </footer>
+</body>
+</html>
